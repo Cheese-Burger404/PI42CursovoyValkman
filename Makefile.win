@@ -1,0 +1,41 @@
+# Project: Project2
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = 3.o fssimplewindow.o ysglfontdata.o yspng.o yspngenc.o
+LINKOBJ  = 3.o fssimplewindow.o ysglfontdata.o yspng.o yspngenc.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib32" -static-libgcc "C:/Users/Haron/Desktop/curs/hp.a" -lopengl32 -lglu32 -lgdi32 -limm32 -m32
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++"
+BIN      = hp.a
+CXXFLAGS = $(CXXINCS) -ansi -m32 -std=c++11
+CFLAGS   = $(INCS) -ansi -m32 -std=c++11
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\DevCpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(LINKOBJ)
+	ar r $(BIN) $(LINKOBJ)
+	ranlib $(BIN)
+
+3.o: 3.cpp
+	$(CPP) -c 3.cpp -o 3.o $(CXXFLAGS)
+
+fssimplewindow.o: fssimplewindow.cpp
+	$(CPP) -c fssimplewindow.cpp -o fssimplewindow.o $(CXXFLAGS)
+
+ysglfontdata.o: ysglfontdata.c
+	$(CPP) -c ysglfontdata.c -o ysglfontdata.o $(CXXFLAGS)
+
+yspng.o: yspng.cpp
+	$(CPP) -c yspng.cpp -o yspng.o $(CXXFLAGS)
+
+yspngenc.o: yspngenc.cpp
+	$(CPP) -c yspngenc.cpp -o yspngenc.o $(CXXFLAGS)
